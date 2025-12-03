@@ -1,0 +1,380 @@
+{
+  "name": "Книжный магазин",
+  "next_customer_id": 5,
+  "next_order_id": 2,
+  "next_employee_id": 1,
+  "books": [
+    {
+      "book_id": "B001",
+      "title": "Мастер и Маргарита",
+      "author": "Михаил Булгаков",
+      "price": 15.99,
+      "quantity": 5,
+      "language": "Русский",
+      "rating": 0.0,
+      "reviews_count": 0,
+      "date_added": "2025-12-04 02:22:57",
+      "genre": "Классика",
+      "publication_year": 2020,
+      "publisher": "Эксмо",
+      "page_count": 480
+    },
+    {
+      "book_id": "B002",
+      "title": "1984",
+      "author": "Джордж Оруэлл",
+      "price": 12.5,
+      "quantity": 3,
+      "language": "Русский",
+      "rating": 0.0,
+      "reviews_count": 0,
+      "date_added": "2025-12-04 02:22:57",
+      "genre": "Научная фантастика",
+      "publication_year": 2019,
+      "publisher": "АСТ",
+      "page_count": 328
+    },
+    {
+      "book_id": "B003",
+      "title": "Преступление и наказание",
+      "author": "Фёдор Достоевский",
+      "price": 14.75,
+      "quantity": 6,
+      "language": "Русский",
+      "rating": 0.0,
+      "reviews_count": 0,
+      "date_added": "2025-12-04 02:22:57",
+      "genre": "Классика",
+      "publication_year": 2018,
+      "publisher": "Эксмо",
+      "page_count": 672
+    },
+    {
+      "book_id": "B004",
+      "title": "Скотный двор",
+      "author": "Джордж Оруэлл",
+      "price": 10.25,
+      "quantity": 0,
+      "language": "Русский",
+      "rating": 0.0,
+      "reviews_count": 0,
+      "date_added": "2025-12-04 02:22:57",
+      "genre": "Классика",
+      "publication_year": 2021,
+      "publisher": "АСТ",
+      "page_count": 144
+    },
+    {
+      "book_id": "B005",
+      "title": "Белая гвардия",
+      "author": "Михаил Булгаков",
+      "price": 13.8,
+      "quantity": 4,
+      "language": "Русский",
+      "rating": 0.0,
+      "reviews_count": 0,
+      "date_added": "2025-12-04 02:22:57",
+      "genre": "Художественная литература",
+      "publication_year": 2017,
+      "publisher": "Эксмо",
+      "page_count": 384
+    }
+  ],
+  "customers": [
+    {
+      "customer_id": 1,
+      "name": "Иван Иванов",
+      "email": "ivan@mail.com",
+      "phone": "+7-999-123-45-67",
+      "address": "Москва, ул. Ленина, 10",
+      "total_spent": 75.22,
+      "loyalty_points": 72,
+      "registration_date": "2025-12-04 02:22:57",
+      "purchase_history": [
+        {
+          "book_id": "B001",
+          "book_title": "Мастер и Маргарита",
+          "quantity": 2,
+          "total_price": 31.98,
+          "payment_method": "Наличные",
+          "date": "2025-12-04 02:22:57"
+        },
+        {
+          "book_id": "B002",
+          "book_title": "1984",
+          "quantity": 1,
+          "total_price": 12.5,
+          "payment_method": "Наличные",
+          "date": "2025-12-04 02:22:57"
+        },
+        {
+          "book_id": "B003",
+          "book_title": "Преступление и наказание",
+          "quantity": 1,
+          "total_price": 14.75,
+          "payment_method": "Наличные",
+          "date": "2025-12-04 02:22:57"
+        },
+        {
+          "book_id": "B001",
+          "book_title": "Мастер и Маргарита",
+          "quantity": 1,
+          "total_price": 15.99,
+          "payment_method": "Банковская карта",
+          "date": "2025-12-04 02:22:57"
+        }
+      ],
+      "wishlist_count": 0,
+      "e_book_library_count": 0,
+      "preferences": {
+        "favorite_genres": [],
+        "preferred_authors": [],
+        "price_range": [
+          0,
+          1000
+        ]
+      }
+    },
+    {
+      "customer_id": 2,
+      "name": "Мария Петрова",
+      "email": "maria@mail.com",
+      "phone": "+7-999-987-65-43",
+      "address": "Москва, ул. Пушкина, 25",
+      "total_spent": 28.55,
+      "loyalty_points": 27,
+      "registration_date": "2025-12-04 02:22:57",
+      "purchase_history": [
+        {
+          "book_id": "B003",
+          "book_title": "Преступление и наказание",
+          "quantity": 1,
+          "total_price": 14.75,
+          "payment_method": "Наличные",
+          "date": "2025-12-04 02:22:57"
+        },
+        {
+          "book_id": "B005",
+          "book_title": "Белая гвардия",
+          "quantity": 1,
+          "total_price": 13.8,
+          "payment_method": "Наличные",
+          "date": "2025-12-04 02:22:57"
+        }
+      ],
+      "wishlist_count": 0,
+      "e_book_library_count": 0,
+      "preferences": {
+        "favorite_genres": [],
+        "preferred_authors": [],
+        "price_range": [
+          0,
+          1000
+        ]
+      }
+    },
+    {
+      "customer_id": 3,
+      "name": "Алексей Сидоров",
+      "email": "alex@mail.com",
+      "phone": "+7-999-555-44-33",
+      "address": "Москва, пр. Мира, 15",
+      "total_spent": 28.490000000000002,
+      "loyalty_points": 27,
+      "registration_date": "2025-12-04 02:22:57",
+      "purchase_history": [
+        {
+          "book_id": "B001",
+          "book_title": "Мастер и Маргарита",
+          "quantity": 1,
+          "total_price": 15.99,
+          "payment_method": "Наличные",
+          "date": "2025-12-04 02:22:57"
+        },
+        {
+          "book_id": "B002",
+          "book_title": "1984",
+          "quantity": 1,
+          "total_price": 12.5,
+          "payment_method": "Наличные",
+          "date": "2025-12-04 02:22:57"
+        }
+      ],
+      "wishlist_count": 0,
+      "e_book_library_count": 0,
+      "preferences": {
+        "favorite_genres": [],
+        "preferred_authors": [],
+        "price_range": [
+          0,
+          1000
+        ]
+      }
+    },
+    {
+      "customer_id": 4,
+      "name": "Елена Козлова",
+      "email": "elena@mail.com",
+      "phone": null,
+      "address": "Москва, ул. Гагарина, 8",
+      "total_spent": 34.3,
+      "loyalty_points": 33,
+      "registration_date": "2025-12-04 02:22:57",
+      "purchase_history": [
+        {
+          "book_id": "B004",
+          "book_title": "Скотный двор",
+          "quantity": 2,
+          "total_price": 20.5,
+          "payment_method": "Наличные",
+          "date": "2025-12-04 02:22:57"
+        },
+        {
+          "book_id": "B005",
+          "book_title": "Белая гвардия",
+          "quantity": 1,
+          "total_price": 13.8,
+          "payment_method": "Наличные",
+          "date": "2025-12-04 02:22:57"
+        }
+      ],
+      "wishlist_count": 0,
+      "e_book_library_count": 0,
+      "preferences": {
+        "favorite_genres": [],
+        "preferred_authors": [],
+        "price_range": [
+          0,
+          1000
+        ]
+      }
+    }
+  ],
+  "authors": [
+    {
+      "author_id": 1,
+      "name": "Михаил Булгаков",
+      "birth_date": "1891-05-15",
+      "country": "Россия",
+      "biography": "Русский писатель, драматург",
+      "books_count": 2
+    },
+    {
+      "author_id": 2,
+      "name": "Джордж Оруэлл",
+      "birth_date": "1903-06-25",
+      "country": "Великобритания",
+      "biography": "Английский писатель и журналист",
+      "books_count": 2
+    },
+    {
+      "author_id": 3,
+      "name": "Фёдор Достоевский",
+      "birth_date": "1821-11-11",
+      "country": "Россия",
+      "biography": "Русский писатель и мыслитель",
+      "books_count": 1
+    }
+  ],
+  "publishers": [
+    {
+      "publisher_id": 1,
+      "name": "Эксмо",
+      "address": "Москва, ул. Зорге, 1",
+      "phone": "+7-495-411-68-86",
+      "email": "info@eksmo.ru",
+      "published_books_count": 0
+    },
+    {
+      "publisher_id": 2,
+      "name": "АСТ",
+      "address": "Москва, ул. Правды, 24",
+      "phone": "+7-495-956-39-70",
+      "email": "info@ast.ru",
+      "published_books_count": 0
+    },
+    {
+      "publisher_id": 3,
+      "name": "Просвещение",
+      "address": "Москва, 3-й проезд Марьиной рощи, 41",
+      "phone": "+7-495-789-12-34",
+      "email": "info@prosv.ru",
+      "published_books_count": 0
+    }
+  ],
+  "employees": [
+    {
+      "employee_id": 1,
+      "name": "Анна Смирнова",
+      "position": "Менеджер",
+      "salary": 50000,
+      "email": "anna@bookstore.ru",
+      "phone": "+7-495-111-22-33",
+      "hire_date": "2025-12-04",
+      "is_active": true,
+      "performance": {
+        "sales_count": 1,
+        "total_sales_amount": 13.8,
+        "average_sale": 13.8
+      }
+    },
+    {
+      "employee_id": 2,
+      "name": "Дмитрий Попов",
+      "position": "Продавец-консультант",
+      "salary": 35000,
+      "email": "dmitry@bookstore.ru",
+      "phone": "+7-495-222-33-44",
+      "hire_date": "2025-12-04",
+      "is_active": true,
+      "performance": {
+        "sales_count": 2,
+        "total_sales_amount": 27.25,
+        "average_sale": 13.625
+      }
+    },
+    {
+      "employee_id": 3,
+      "name": "Ольга Новикова",
+      "position": "Кассир",
+      "salary": 30000,
+      "email": "olga@bookstore.ru",
+      "phone": null,
+      "hire_date": "2025-12-04",
+      "is_active": true,
+      "performance": {
+        "sales_count": 0,
+        "total_sales_amount": 0.0,
+        "average_sale": 0
+      }
+    }
+  ],
+  "orders": [
+    {
+      "order_id": 1,
+      "customer_id": 1,
+      "customer_name": "Иван Иванов",
+      "order_date": "2025-12-04 02:22:57",
+      "status": "Доставлен",
+      "total_amount": 23.616000000000003,
+      "payment_method": "Банковская карта",
+      "shipping_address": "Москва, ул. Ленина, 10",
+      "items": [
+        {
+          "book_id": "B001",
+          "book_title": "Мастер и Маргарита",
+          "quantity": 1,
+          "price": 15.99,
+          "subtotal": 15.99
+        },
+        {
+          "book_id": "B004",
+          "book_title": "Скотный двор",
+          "quantity": 1,
+          "price": 10.25,
+          "subtotal": 10.25
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+<?xml version="1.0" ?>
+<bookstore>
+  <store_info>
+    <name>Книжный магазин</name>
+    <next_customer_id>5</next_customer_id>
+    <next_order_id>2</next_order_id>
+    <next_employee_id>1</next_employee_id>
+  </store_info>
+  <books>
+    <book>
+      <book_id>B001</book_id>
+      <title>Мастер и Маргарита</title>
+      <author>Михаил Булгаков</author>
+      <price>15.99</price>
+      <quantity>5</quantity>
+      <genre>Классика</genre>
+      <publication_year>2020</publication_year>
+      <publisher>Эксмо</publisher>
+      <page_count>480</page_count>
+      <language>Русский</language>
+      <rating>0.0</rating>
+      <reviews_count>0</reviews_count>
+      <date_added>2025-12-04 02:22:57</date_added>
+    </book>
+    <book>
+      <book_id>B002</book_id>
+      <title>1984</title>
+      <author>Джордж Оруэлл</author>
+      <price>12.5</price>
+      <quantity>3</quantity>
+      <genre>Научная фантастика</genre>
+      <publication_year>2019</publication_year>
+      <publisher>АСТ</publisher>
+      <page_count>328</page_count>
+      <language>Русский</language>
+      <rating>0.0</rating>
+      <reviews_count>0</reviews_count>
+      <date_added>2025-12-04 02:22:57</date_added>
+    </book>
+    <book>
+      <book_id>B003</book_id>
+      <title>Преступление и наказание</title>
+      <author>Фёдор Достоевский</author>
+      <price>14.75</price>
+      <quantity>6</quantity>
+      <genre>Классика</genre>
+      <publication_year>2018</publication_year>
+      <publisher>Эксмо</publisher>
+      <page_count>672</page_count>
+      <language>Русский</language>
+      <rating>0.0</rating>
+      <reviews_count>0</reviews_count>
+      <date_added>2025-12-04 02:22:57</date_added>
+    </book>
+    <book>
+      <book_id>B004</book_id>
+      <title>Скотный двор</title>
+      <author>Джордж Оруэлл</author>
+      <price>10.25</price>
+      <quantity>0</quantity>
+      <genre>Классика</genre>
+      <publication_year>2021</publication_year>
+      <publisher>АСТ</publisher>
+      <page_count>144</page_count>
+      <language>Русский</language>
+      <rating>0.0</rating>
+      <reviews_count>0</reviews_count>
+      <date_added>2025-12-04 02:22:57</date_added>
+    </book>
+    <book>
+      <book_id>B005</book_id>
+      <title>Белая гвардия</title>
+      <author>Михаил Булгаков</author>
+      <price>13.8</price>
+      <quantity>4</quantity>
+      <genre>Художественная литература</genre>
+      <publication_year>2017</publication_year>
+      <publisher>Эксмо</publisher>
+      <page_count>384</page_count>
+      <language>Русский</language>
+      <rating>0.0</rating>
+      <reviews_count>0</reviews_count>
+      <date_added>2025-12-04 02:22:57</date_added>
+    </book>
+  </books>
+  <customers>
+    <customer>
+      <customer_id>1</customer_id>
+      <name>Иван Иванов</name>
+      <email>ivan@mail.com</email>
+      <phone>+7-999-123-45-67</phone>
+      <address>Москва, ул. Ленина, 10</address>
+      <total_spent>75.22</total_spent>
+      <loyalty_points>72</loyalty_points>
+      <registration_date>2025-12-04 02:22:57</registration_date>
+      <purchase_history>
+        <purchase>
+          <book_id>B001</book_id>
+          <book_title>Мастер и Маргарита</book_title>
+          <quantity>2</quantity>
+          <total_price>31.98</total_price>
+          <payment_method>Наличные</payment_method>
+          <date>2025-12-04 02:22:57</date>
+        </purchase>
+        <purchase>
+          <book_id>B002</book_id>
+          <book_title>1984</book_title>
+          <quantity>1</quantity>
+          <total_price>12.5</total_price>
+          <payment_method>Наличные</payment_method>
+          <date>2025-12-04 02:22:57</date>
+        </purchase>
+        <purchase>
+          <book_id>B003</book_id>
+          <book_title>Преступление и наказание</book_title>
+          <quantity>1</quantity>
+          <total_price>14.75</total_price>
+          <payment_method>Наличные</payment_method>
+          <date>2025-12-04 02:22:57</date>
+        </purchase>
+        <purchase>
+          <book_id>B001</book_id>
+          <book_title>Мастер и Маргарита</book_title>
+          <quantity>1</quantity>
+          <total_price>15.99</total_price>
+          <payment_method>Банковская карта</payment_method>
+          <date>2025-12-04 02:22:57</date>
+        </purchase>
+      </purchase_history>
+    </customer>
+    <customer>
+      <customer_id>2</customer_id>
+      <name>Мария Петрова</name>
+      <email>maria@mail.com</email>
+      <phone>+7-999-987-65-43</phone>
+      <address>Москва, ул. Пушкина, 25</address>
+      <total_spent>28.55</total_spent>
+      <loyalty_points>27</loyalty_points>
+      <registration_date>2025-12-04 02:22:57</registration_date>
+      <purchase_history>
+        <purchase>
+          <book_id>B003</book_id>
+          <book_title>Преступление и наказание</book_title>
+          <quantity>1</quantity>
+          <total_price>14.75</total_price>
+          <payment_method>Наличные</payment_method>
+          <date>2025-12-04 02:22:57</date>
+        </purchase>
+        <purchase>
+          <book_id>B005</book_id>
+          <book_title>Белая гвардия</book_title>
+          <quantity>1</quantity>
+          <total_price>13.8</total_price>
+          <payment_method>Наличные</payment_method>
+          <date>2025-12-04 02:22:57</date>
+        </purchase>
+      </purchase_history>
+    </customer>
+    <customer>
+      <customer_id>3</customer_id>
+      <name>Алексей Сидоров</name>
+      <email>alex@mail.com</email>
+      <phone>+7-999-555-44-33</phone>
+      <address>Москва, пр. Мира, 15</address>
+      <total_spent>28.490000000000002</total_spent>
+      <loyalty_points>27</loyalty_points>
+      <registration_date>2025-12-04 02:22:57</registration_date>
+      <purchase_history>
+        <purchase>
+          <book_id>B001</book_id>
+          <book_title>Мастер и Маргарита</book_title>
+          <quantity>1</quantity>
+          <total_price>15.99</total_price>
+          <payment_method>Наличные</payment_method>
+          <date>2025-12-04 02:22:57</date>
+        </purchase>
+        <purchase>
+          <book_id>B002</book_id>
+          <book_title>1984</book_title>
+          <quantity>1</quantity>
+          <total_price>12.5</total_price>
+          <payment_method>Наличные</payment_method>
+          <date>2025-12-04 02:22:57</date>
+        </purchase>
+      </purchase_history>
+    </customer>
+    <customer>
+      <customer_id>4</customer_id>
+      <name>Елена Козлова</name>
+      <email>elena@mail.com</email>
+      <address>Москва, ул. Гагарина, 8</address>
+      <total_spent>34.3</total_spent>
+      <loyalty_points>33</loyalty_points>
+      <registration_date>2025-12-04 02:22:57</registration_date>
+      <purchase_history>
+        <purchase>
+          <book_id>B004</book_id>
+          <book_title>Скотный двор</book_title>
+          <quantity>2</quantity>
+          <total_price>20.5</total_price>
+          <payment_method>Наличные</payment_method>
+          <date>2025-12-04 02:22:57</date>
+        </purchase>
+        <purchase>
+          <book_id>B005</book_id>
+          <book_title>Белая гвардия</book_title>
+          <quantity>1</quantity>
+          <total_price>13.8</total_price>
+          <payment_method>Наличные</payment_method>
+          <date>2025-12-04 02:22:57</date>
+        </purchase>
+      </purchase_history>
+    </customer>
+  </customers>
+</bookstore>
