@@ -6,8 +6,9 @@ from enum import Enum
 import re
 import uuid
 
+
 class BookGenre(Enum):
-    "Перечисление жанров книг"
+    # "Перечисление жанров книг"
     FICTION = "Художественная литература"
     SCIENCE_FICTION = "Научная фантастика"
     FANTASY = "Фэнтези"
@@ -17,65 +18,73 @@ class BookGenre(Enum):
     SCIENCE = "Наука"
     HISTORY = "История"
     BIOGRAPHY = "Биография"
-    CHILDREN = "Детская литература"
-    EDUCATION = "Образование"
-    BUSINESS = "Бизнес"
+
 
 class PaymentMethod(Enum):
-    "Способы оплаты"
+    # "Способы оплаты"
     CASH = "Наличные"
     CARD = "Банковская карта"
     ONLINE = "Онлайн-оплата"
 
+
 class OrderStatus(Enum):
-    "Статусы заказа"
+    # "Статусы заказа"
     PENDING = "В обработке"
     PAID = "Оплачен"
     SHIPPED = "Отправлен"
     DELIVERED = "Доставлен"
     CANCELLED = "Отменен"
 
+
 class BookStoreError(Exception):
-    "Базовое исключение для книжного магазина"
+    # "Базовое исключение для книжного магазина"
 
     def __init__(self, message):
         self.message = message
         super().__init__(self.message)
 
+
 class BookNotFoundError(BookStoreError):
-    "Книга не найдена"
+    # "Книга не найдена"
     pass
+
 
 class InsufficientStockError(BookStoreError):
-    "Недостаточно книг в наличии"
+    # "Недостаточно книг в наличии"
     pass
+
 
 class InvalidBookIdError(BookStoreError):
-    "Неверный формат ID книги"
+    # "Неверный формат ID книги"
     pass
+
 
 class CustomerNotFoundError(BookStoreError):
-    "Покупатель не найден"
+    # "Покупатель не найден"
     pass
+
 
 class InvalidEmailError(BookStoreError):
-    "Неверный формат email"
+    # "Неверный формат email"
     pass
+
 
 class OrderNotFoundError(BookStoreError):
-    "Заказ не найден"
+    # "Заказ не найден"
     pass
+
 
 class AuthorNotFoundError(BookStoreError):
-    "Автор не найден"
+    # "Автор не найден"
     pass
 
+
 class PublisherNotFoundError(BookStoreError):
-    "Издательство не найдено"
+    # Издательство не найдено"
     pass
 
 class Author:
-    "Класс для представления автора книг"
+    # "Класс для представления автора книг"
 
     def __init__(self, author_id, name, birth_date=None, country=None, biography=None):
         self.author_id = author_id
@@ -86,16 +95,16 @@ class Author:
         self.books = []  # Список книг автора
 
     def add_book(self, book):
-        "Добавление книги автору"
+        # "Добавление книги автору"
         if book not in self.books:
             self.books.append(book)
 
     def get_books_count(self):
-        "Получение количества книг автора"
+        # "Получение количества книг автора"
         return len(self.books)
 
     def get_info(self):
-        "Получение информации об авторе"
+        # "Получение информации об авторе"
         info = f"Автор: {self.name} (ID: {self.author_id})"
         if self.country:
             info += f", Страна: {self.country}"
@@ -105,7 +114,7 @@ class Author:
         return info
 
     def to_dict(self):
-        "Преобразование в словарь"
+        # "Преобразование в словарь"
         return {
             'author_id': self.author_id,
             'name': self.name,
@@ -117,7 +126,7 @@ class Author:
 
     @classmethod
     def from_dict(cls, data):
-        "Создание объекта из словаря"
+        # Создание объекта из словаря"
         return cls(
             data['author_id'],
             data['name'],
@@ -127,7 +136,7 @@ class Author:
         )
 
 class Publisher:
-    """Класс для представления издательства"""
+    # Класс для представления издательства"""
 
     def __init__(self, publisher_id, name, address=None, phone=None, email=None):
         self.publisher_id = publisher_id
@@ -138,16 +147,16 @@ class Publisher:
         self.published_books = []
 
     def publish_book(self, book):
-        """Добавление изданной книги"""
+        # "Добавление изданной книги"
         if book not in self.published_books:
             self.published_books.append(book)
 
     def get_published_books_count(self):
-        """Получение количества изданных книг"""
+        # "Получение количества изданных книг"
         return len(self.published_books)
 
     def get_info(self):
-        """Получение информации об издательстве"""
+        # "Получение информации об издательстве"
         info = f"Издательство: {self.name} (ID: {self.publisher_id})"
         if self.address:
             info += f", Адрес: {self.address}"
@@ -155,7 +164,7 @@ class Publisher:
         return info
 
     def to_dict(self):
-        """Преобразование в словарь"""
+        # "Преобразование в словарь"
         return {
             'publisher_id': self.publisher_id,
             'name': self.name,
@@ -167,7 +176,7 @@ class Publisher:
 
     @classmethod
     def from_dict(cls, data):
-        """Создание объекта из словаря"""
+        # Создание объекта из словаря"""
         return cls(
             data['publisher_id'],
             data['name'],
@@ -177,7 +186,7 @@ class Publisher:
         )
 
 class Book:
-    "Расширенный класс книги"
+    # Расширенный класс книги"
 
     def __init__(self, book_id, title, author, price, quantity=0, genre=None,
                  publication_year=None,
@@ -200,17 +209,17 @@ class Book:
         self.date_added = datetime.now()
 
     def _validate_book_id(self, book_id):
-        """Валидация ID книги"""
+        # Валидация ID книги"""
         if not book_id:
             raise InvalidBookIdError("ID книги не может быть пустым")
 
     def _validate_price(self, price):
-        """Валидация цены"""
+        # Валидация цены"""
         if price < 0:
             raise ValueError("Цена не может быть отрицательной")
 
     def update_quantity(self, amount):
-        """Обновление количества книг"""
+        # Обновление количества книг"""
         new_quantity = self.quantity + amount
         if new_quantity < 0:
             raise InsufficientStockError(
@@ -219,7 +228,7 @@ class Book:
         self.quantity = new_quantity
 
     def add_review(self, customer, rating, comment):
-        """Добавление отзыва о книге"""
+        # Добавление отзыва о книге"""
         if not 1 <= rating <= 5:
             raise ValueError("Рейтинг должен быть от 1 до 5")
 
@@ -233,20 +242,20 @@ class Book:
         self._update_rating()
 
     def _update_rating(self):
-        """Обновление рейтинга книги"""
+        # Обновление рейтинга книги"""
         if self.reviews:
             total_rating = sum(review['rating'] for review in self.reviews)
             self.rating = total_rating / len(self.reviews)
 
     def apply_discount(self, percentage):
-        """Применение скидки к книге"""
+        # Применение скидки к книге"""
         if not 0 <= percentage <= 100:
             raise ValueError("Процент скидки должен быть от 0 до 100")
         self.price *= (1 - percentage / 100)
         return self.price
 
     def get_info(self):
-        """Получение подробной информации о книге"""
+        # Получение подробной информации о книге"""
         info = (f"ID: {self.book_id}, '{self.title}' - {self.author}, "
                 f"${self.price:.2f}, в наличии: {self.quantity}")
         if self.genre:
@@ -259,26 +268,35 @@ class Book:
 
     def to_dict(self):
         """Преобразование в словарь для сериализации"""
-        return {
+        result = {
             'book_id': self.book_id,
             'title': self.title,
             'author': self.author,
             'price': self.price,
             'quantity': self.quantity,
-            'genre': self.genre.value if isinstance(self.genre, BookGenre) else self.genre,
-            'condition': self.condition.value,
-            'publication_year': self.publication_year,
-            'publisher': self.publisher.name if self.publisher else None,
-            'page_count': self.page_count,
             'language': self.language,
             'rating': self.rating,
             'reviews_count': len(self.reviews),
             'date_added': self.date_added.strftime("%Y-%m-%d %H:%M:%S")
         }
 
+        # Добавляем жанр, если он есть
+        if self.genre:
+            result['genre'] = self.genre.value if isinstance(self.genre, BookGenre) else self.genre
+
+        # Добавляем дополнительные поля, если они есть
+        if self.publication_year:
+            result['publication_year'] = self.publication_year
+        if self.publisher:
+            result['publisher'] = self.publisher.name if hasattr(self.publisher, 'name') else str(self.publisher)
+        if self.page_count:
+            result['page_count'] = self.page_count
+
+        return result
+
     @classmethod
     def from_dict(cls, data):
-        """Создание объекта из словаря"""
+        # Создание объекта из словаря"""
         genre = None
         if 'genre' in data and data['genre']:
             try:
@@ -305,7 +323,7 @@ class Book:
         return book
 
 class Customer:
-    """Расширенный класс покупателя"""
+    # Расширенный класс покупателя"""
 
     def __init__(self, customer_id, name, email, phone=None, address=None):
         self._validate_email(email)
@@ -328,13 +346,13 @@ class Customer:
         }
 
     def _validate_email(self, email):
-        """Валидация email"""
+        # Валидация email"""
         pattern = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'
         if not re.match(pattern, email):
             raise InvalidEmailError(f"Неверный формат email: {email}")
 
     def purchase(self, book, quantity=1, payment_method=PaymentMethod.CASH):
-        """Покупка книги"""
+        # Покупка книги"""
         try:
             if book.quantity < quantity:
                 raise InsufficientStockError(
@@ -364,22 +382,22 @@ class Customer:
             return None
 
     def _update_loyalty_points(self, amount):
-        """Обновление бонусных баллов"""
+        # Обновление бонусных баллов"""
         points = int(amount)  # 1 балл за каждый доллар
         self.loyalty_points += points
 
     def add_to_wishlist(self, book):
-        """Добавление книги в список желаний"""
+        # Добавление книги в список желаний"""
         if book not in self.wishlist:
             self.wishlist.append(book)
 
     def remove_from_wishlist(self, book):
-        """Удаление книги из списка желаний"""
+        # Удаление книги из списка желаний"""
         if book in self.wishlist:
             self.wishlist.remove(book)
 
     def get_purchase_statistics(self):
-        """Получение статистики покупок"""
+        # Получение статистики покупок"""
         total_books = sum(purchase['quantity'] for purchase in self.purchase_history)
         average_purchase = self.total_spent / len(self.purchase_history) if self.purchase_history else 0
 
@@ -392,14 +410,14 @@ class Customer:
         }
 
     def get_info(self):
-        """Получение информации о клиенте"""
+        # Получение информации о клиенте"""
         stats = self.get_purchase_statistics()
         return (f"Клиент: {self.name} (ID: {self.customer_id}), "
                 f"Email: {self.email}, Покупок: {stats['total_purchases']}, "
                 f"Потрачено: ${stats['total_spent']:.2f}, Баллы: {self.loyalty_points}")
 
     def to_dict(self):
-        """Преобразование в словарь"""
+        # Преобразование в словарь"""
         return {
             'customer_id': self.customer_id,
             'name': self.name,
@@ -425,6 +443,9 @@ class Customer:
             data.get('phone'),
             data.get('address')
         )
+
+        if isinstance(customer.customer_id, str):
+            customer.customer_id = int(customer.customer_id)
 
         customer.total_spent = data.get('total_spent', 0)
         customer.loyalty_points = data.get('loyalty_points', 0)
@@ -453,22 +474,30 @@ class Order:
         self._calculate_total()
 
     def _calculate_total(self):
-        """Расчет общей суммы заказа"""
+        #Расчет общей суммы заказ
         self.total_amount = sum(item['quantity'] * item['book'].price for item in self.items)
 
     def add_item(self, book, quantity=1):
-        """Добавление товара в заказ"""
+        # Проверяем, есть ли уже такая книга в заказе
+        for item in self.items:
+            if item['book'].book_id == book.book_id:
+                item['quantity'] += quantity
+                item['price'] = book.price  # Обновляем цену
+                item['subtotal'] = item['quantity'] * item['price']
+                self._calculate_total()
+                return
+
         item = {
             'book': book,
             'quantity': quantity,
-            'price': book.price,
+            'price': book.price,  # Сохраняем цену книги
             'subtotal': book.price * quantity
         }
         self.items.append(item)
         self._calculate_total()
 
     def remove_item(self, book):
-        """Удаление товара из заказа"""
+        #Удаление товара из заказа
         self.items = [item for item in self.items if item['book'] != book]
         self._calculate_total()
 
@@ -544,7 +573,6 @@ class Order:
             ]
         }
 
-
 class Employee:
     """Класс для представления сотрудника книжного магазина"""
 
@@ -603,9 +631,28 @@ class Employee:
             'performance': self.get_performance()
         }
 
+    @classmethod
+    def from_dict(cls, data):
+        """Создание объекта из словаря"""
+        employee = cls(
+            data['employee_id'],
+            data['name'],
+            data['position'],
+            data['salary'],
+            data['email'],
+            data.get('phone')
+        )
+        # Восстанавливаем дополнительные поля
+        if 'hire_date' in data:
+            employee.hire_date = datetime.strptime(data['hire_date'], "%Y-%m-%d")
+        employee.is_active = data.get('is_active', True)
+        employee.sales_count = data.get('sales_count', 0)
+        employee.total_sales_amount = data.get('total_sales_amount', 0.0)
+
+        return employee
+
 class BookStore:
     """Основной класс для управления книжным магазином"""
-
     def __init__(self, name):
         self.name = name
         self.books = {}
@@ -747,67 +794,504 @@ class BookStore:
 
             # Загрузка книг
             self.books = {}
-            for book_data in data['books']:
-                book = Book.from_dict(book_data)
-                self.books[book.book_id] = book
+            if 'books' in data:
+                for book_data in data['books']:
+                    try:
+                        book = Book.from_dict(book_data)
+                        self.books[book.book_id] = book
+                    except Exception as e:
+                        print(f"Ошибка при загрузке книги: {e}")
 
             # Загрузка клиентов
             self.customers = {}
-            for customer_data in data['customers']:
-                customer = Customer.from_dict(customer_data)
-                self.customers[customer.customer_id] = customer
+            if 'customers' in data:
+                for customer_data in data['customers']:
+                    try:
+                        customer = Customer.from_dict(customer_data)
+                        # Убедимся, что ID является int
+                        if isinstance(customer.customer_id, str):
+                            customer.customer_id = int(customer.customer_id)
+                        self.customers[customer.customer_id] = customer
+                    except Exception as e:
+                        print(f"Ошибка при загрузке клиента: {e}")
 
-            print(f"Данные загружены из {filename}")
+            # Загрузка авторов
+            self.authors = {}
+            if 'authors' in data:
+                for author_data in data.get('authors', []):
+                    try:
+                        author = Author.from_dict(author_data)
+                        self.authors[author.author_id] = author
+                    except Exception as e:
+                        print(f"Ошибка при загрузке автора: {e}")
 
+            # Загрузка издательств
+            self.publishers = {}
+            if 'publishers' in data:
+                for publisher_data in data.get('publishers', []):
+                    try:
+                        publisher = Publisher.from_dict(publisher_data)
+                        self.publishers[publisher.publisher_id] = publisher
+                    except Exception as e:
+                        print(f"Ошибка при загрузке издательства: {e}")
+
+            # Загрузка сотрудников
+            self.employees = {}
+            if 'employees' in data:
+                for employee_data in data.get('employees', []):
+                    try:
+                        employee = Employee.from_dict(employee_data)
+                        self.employees[employee.employee_id] = employee
+                    except Exception as e:
+                        print(f"Ошибка при загрузке сотрудника: {e}")
+
+            # Загрузка заказов (пропускаем, так как это сложная структура)
+            self.orders = {}
+            print(f"✓ Данные загружены из {filename}")
+            print(f"  Загружено книг: {len(self.books)}")
+            print(f"  Загружено клиентов: {len(self.customers)}")
+
+        except FileNotFoundError:
+            print(f"Файл {filename} не найден")
+        except json.JSONDecodeError as e:
+            print(f"Ошибка формата JSON: {e}")
         except Exception as e:
             print(f"Ошибка при загрузке из JSON: {e}")
+            import traceback
+            traceback.print_exc()
+
+    def save_to_xml(self, filename):
+        """Сохранение данных в XML"""
+        try:
+            root = ET.Element('bookstore')
+
+            # Информация о магазине
+            store_info = ET.SubElement(root, 'store_info')
+            ET.SubElement(store_info, 'name').text = self.name
+            ET.SubElement(store_info, 'next_customer_id').text = str(self.next_customer_id)
+            ET.SubElement(store_info, 'next_order_id').text = str(self.next_order_id)
+            ET.SubElement(store_info, 'next_employee_id').text = str(self.next_employee_id)
+
+            books_elem = ET.SubElement(root, 'books')
+            for book in self.books.values():
+                book_elem = ET.SubElement(books_elem, 'book')
+                ET.SubElement(book_elem, 'book_id').text = book.book_id
+                ET.SubElement(book_elem, 'title').text = book.title
+                ET.SubElement(book_elem, 'author').text = book.author
+                ET.SubElement(book_elem, 'price').text = str(book.price)
+                ET.SubElement(book_elem, 'quantity').text = str(book.quantity)
+                if book.genre:
+                    ET.SubElement(book_elem, 'genre').text = book.genre.value if isinstance(book.genre,
+                                                                                            BookGenre) else str(
+                        book.genre)
+                if book.publication_year:
+                    ET.SubElement(book_elem, 'publication_year').text = str(book.publication_year)
+                if book.publisher:
+                    ET.SubElement(book_elem, 'publisher').text = book.publisher.name
+                if book.page_count:
+                    ET.SubElement(book_elem, 'page_count').text = str(book.page_count)
+                ET.SubElement(book_elem, 'language').text = book.language
+                ET.SubElement(book_elem, 'rating').text = str(book.rating)
+                ET.SubElement(book_elem, 'reviews_count').text = str(len(book.reviews))
+                ET.SubElement(book_elem, 'date_added').text = book.date_added.strftime("%Y-%m-%d %H:%M:%S")
+
+            # Клиенты
+            customers_elem = ET.SubElement(root, 'customers')
+            for customer in self.customers.values():
+                customer_elem = ET.SubElement(customers_elem, 'customer')
+                ET.SubElement(customer_elem, 'customer_id').text = str(customer.customer_id)
+                ET.SubElement(customer_elem, 'name').text = customer.name
+                ET.SubElement(customer_elem, 'email').text = customer.email
+                if customer.phone:
+                    ET.SubElement(customer_elem, 'phone').text = customer.phone
+                if customer.address:
+                    ET.SubElement(customer_elem, 'address').text = customer.address
+                ET.SubElement(customer_elem, 'total_spent').text = str(customer.total_spent)
+                ET.SubElement(customer_elem, 'loyalty_points').text = str(customer.loyalty_points)
+                ET.SubElement(customer_elem, 'registration_date').text = customer.registration_date.strftime(
+                    "%Y-%m-%d %H:%M:%S")
+
+                history_elem = ET.SubElement(customer_elem, 'purchase_history')
+                for purchase in customer.purchase_history:
+                    purchase_elem = ET.SubElement(history_elem, 'purchase')
+                    ET.SubElement(purchase_elem, 'book_id').text = purchase['book_id']
+                    ET.SubElement(purchase_elem, 'book_title').text = purchase['book_title']
+                    ET.SubElement(purchase_elem, 'quantity').text = str(purchase['quantity'])
+                    ET.SubElement(purchase_elem, 'total_price').text = str(purchase['total_price'])
+                    ET.SubElement(purchase_elem, 'payment_method').text = purchase['payment_method']
+                    ET.SubElement(purchase_elem, 'date').text = purchase['date']
+
+                # Форматирование и сохранение XML
+            xml_str = minidom.parseString(ET.tostring(root)).toprettyxml(indent="  ")
+            with open(filename, 'w', encoding='utf-8') as f:
+                f.write(xml_str)
+
+            print(f"Данные сохранены в XML файл: {filename}")
+
+        except Exception as e:
+            print(f"Ошибка при сохранении в XML: {e}")
+
+        def load_from_xml(self, filename):
+            """Загрузка данных из XML"""
+            try:
+                tree = ET.parse(filename)
+                root = tree.getroot()
+
+                # Информация о магазине
+                store_info = root.find('store_info')
+                self.name = store_info.find('name').text
+                self.next_customer_id = int(store_info.find('next_customer_id').text)
+                self.next_order_id = int(store_info.find('next_order_id').text)
+                self.next_employee_id = int(store_info.find('next_employee_id').text)
+
+                # Загрузка книг
+                self.books = {}
+                books_elem = root.find('books')
+                for book_elem in books_elem.findall('book'):
+                    book_id = book_elem.find('book_id').text
+                    title = book_elem.find('title').text
+                    author = book_elem.find('author').text
+                    price = float(book_elem.find('price').text)
+                    quantity = int(book_elem.find('quantity').text)
+
+                    genre_elem = book_elem.find('genre')
+                    genre = None
+                    if genre_elem is not None and genre_elem.text:
+                        try:
+                            genre = BookGenre(genre_elem.text)
+                        except ValueError:
+                            genre = genre_elem.text
+
+                    publication_year_elem = book_elem.find('publication_year')
+                    publication_year = int(publication_year_elem.text) if publication_year_elem is not None else None
+                    page_count_elem = book_elem.find('page_count')
+                    page_count = int(page_count_elem.text) if page_count_elem is not None else None
+
+                book = Book(book_id, title, author, price, quantity, genre, publication_year, page_count)
+                self.books[book_id] = book
+
+            except ET.ParseError as e:
+                print(f"Ошибка парсинга XML: {e}")
+
+            except Exception as e:
+                print(f"Ошибка при загрузке из XML: {e}")
 
 def main():
-    # Создание магазина
+    # Создание книжного магазина
     store = BookStore("Книжный магазин")
+    print(f"Создан магазин: {store.name}")
 
     # Создание авторов
-    author1 = Author(1, "Михаил Булгаков", "1891-05-15", "Россия")
-    author2 = Author(2, "Джордж Оруэлл", "1903-06-25", "Великобритания")
+    print("\n1. ДОБАВЛЕНИЕ АВТОРОВ:")
+    author1 = Author(1, "Михаил Булгаков", "1891-05-15", "Россия", "Русский писатель, драматург")
+    author2 = Author(2, "Джордж Оруэлл", "1903-06-25", "Великобритания", "Английский писатель и журналист")
+    author3 = Author(3, "Фёдор Достоевский", "1821-11-11", "Россия", "Русский писатель и мыслитель")
 
-    # Создание издательств
-    publisher1 = Publisher(1, "Эксмо", "Москва", "+7-495-411-68-86")
-    publisher2 = Publisher(2, "АСТ", "Москва", "+7-495-956-39-70")
+    store.add_author(author1)
+    store.add_author(author2)
+    store.add_author(author3)
+    print(f"✓ Добавлено авторов: {len(store.authors)}")
+
+    #  Создание издательств
+    print("\n2. ДОБАВЛЕНИЕ ИЗДАТЕЛЬСТВ:")
+    publisher1 = Publisher(1, "Эксмо", "Москва, ул. Зорге, 1", "+7-495-411-68-86", "info@eksmo.ru")
+    publisher2 = Publisher(2, "АСТ", "Москва, ул. Правды, 24", "+7-495-956-39-70", "info@ast.ru")
+    publisher3 = Publisher(3, "Просвещение", "Москва, 3-й проезд Марьиной рощи, 41", "+7-495-789-12-34",
+                           "info@prosv.ru")
+
+    store.add_publisher(publisher1)
+    store.add_publisher(publisher2)
+    store.add_publisher(publisher3)
+    print(f"✓ Добавлено издательств: {len(store.publishers)}")
 
     # Добавление книг
+    print("\n3. ДОБАВЛЕНИЕ КНИГ В МАГАЗИН:")
     try:
-        book1 = Book("B001", "Мастер и Маргарита", "Михаил Булгаков", 15.99, 10,
-                     BookGenre.CLASSIC, 2020, publisher1, 480)
-        book2 = Book("B002", "1984", "Джордж Оруэлл", 12.50, 5,
-                     BookGenre.SCIENCE_FICTION, 2019, publisher2, 328)
+        books_data = [
+            ("B001", "Мастер и Маргарита", "Михаил Булгаков", 15.99, 10,
+             BookGenre.CLASSIC, 2020, publisher1, 480),
+            ("B002", "1984", "Джордж Оруэлл", 12.50, 5,
+             BookGenre.SCIENCE_FICTION, 2019, publisher2, 328),
+            ("B003", "Преступление и наказание", "Фёдор Достоевский", 14.75, 8,
+             BookGenre.CLASSIC, 2018, publisher1, 672),
+            ("B004", "Скотный двор", "Джордж Оруэлл", 10.25, 3,
+             BookGenre.CLASSIC, 2021, publisher2, 144),
+            ("B005", "Белая гвардия", "Михаил Булгаков", 13.80, 6,
+             BookGenre.FICTION, 2017, publisher1, 384)
+        ]
 
-        store.add_book(book1)
-        store.add_book(book2)
-        store.add_author(author1)
-        store.add_author(author2)
-        store.add_publisher(publisher1)
-        store.add_publisher(publisher2)
+        for book_args in books_data:
+            book = Book(*book_args)
+            store.add_book(book)
+            # Добавляем книгу автору
+            for author in store.authors.values():
+                if author.name == book_args[2]:
+                    author.add_book(book)
+
+        print(f"✓ Добавлено книг: {len(store.books)}")
 
     except BookStoreError as e:
-        print(f"Ошибка при создании книг: {e}")
+        print(f"✗ Ошибка при создании книг: {e}")
 
     # Добавление клиентов
-    customer1 = store.add_customer("Иван Иванов", "ivan@mail.com", "+7-999-123-45-67")
-    customer2 = store.add_customer("Мария Петрова", "maria@mail.com", "+7-999-987-65-43")
+    print("\n4. РЕГИСТРАЦИЯ КЛИЕНТОВ:")
+    customers_data = [
+        ("Иван Иванов", "ivan@mail.com", "+7-999-123-45-67", "Москва, ул. Ленина, 10"),
+        ("Мария Петрова", "maria@mail.com", "+7-999-987-65-43", "Москва, ул. Пушкина, 25"),
+        ("Алексей Сидоров", "alex@mail.com", "+7-999-555-44-33", "Москва, пр. Мира, 15"),
+        ("Елена Козлова", "elena@mail.com", None, "Москва, ул. Гагарина, 8")
+    ]
 
-    # Продажи
-    store.sell_book(1, "B001", 2)
-    store.sell_book(2, "B002", 1)
+    for customer_args in customers_data:
+        store.add_customer(*customer_args)
 
-    # Показать инвентарь
-    print("\nТекущий инвентарь:")
-    for book_info in store.get_inventory():
-        print(book_info)
+    print(f"✓ Зарегистрировано клиентов: {len(store.customers)}")
 
-    # Сохранение данных
-    store.save_to_json("bookstore_data.json")
+    # Добавление сотрудников
+    print("\n5. НАЙМ СОТРУДНИКОВ:")
+    employees_data = [
+        (1, "Анна Смирнова", "Менеджер", 50000, "anna@bookstore.ru", "+7-495-111-22-33"),
+        (2, "Дмитрий Попов", "Продавец-консультант", 35000, "dmitry@bookstore.ru", "+7-495-222-33-44"),
+        (3, "Ольга Новикова", "Кассир", 30000, "olga@bookstore.ru", None)
+    ]
 
-    print("\nДемонстрация завершена успешно!")
+    for employee_args in employees_data:
+        employee = Employee(*employee_args)
+        store.add_employee(employee)
+
+    print(f"✓ Нанято сотрудников: {len(store.employees)}")
+
+    # Демонстрация продаж
+    print("\n6. ДЕМОНСТРАЦИЯ ПРОДАЖ:")
+    sales_data = [
+        (1, "B001", 2),  # Иван покупает 2 экземпляра "Мастер и Маргарита"
+        (1, "B002", 1),  # Иван покупает "1984"
+        (2, "B003", 1),  # Мария покупает "Преступление и наказание"
+        (3, "B001", 1),  # Алексей покупает "Мастер и Маргарита"
+        (4, "B004", 2),  # Елена покупает 2 экземпляра "Скотный двор"
+        (2, "B005", 1),  # Мария покупает "Белая гвардия"
+    ]
+
+    for customer_id, book_id, quantity in sales_data:
+        store.sell_book(customer_id, book_id, quantity)
+
+    # Демонстрация работы сотрудников
+    print("\n7. РАБОТА СОТРУДНИКОВ:")
+    employee_sales = [
+        (2, 1, "B003", 1),  # Дмитрий продает Ивану "Преступление и наказание"
+        (2, 3, "B002", 1),  # Дмитрий продает Алексею "1984"
+        (1, 4, "B005", 1),  # Анна продает Елене "Белую гвардию"
+    ]
+
+    for emp_id, cust_id, book_id, quantity in employee_sales:
+        employee = store.employees.get(emp_id)
+        customer = store.customers.get(cust_id)
+        book = store.books.get(book_id)
+
+        if employee and customer and book:
+            result = employee.process_sale(customer, book, quantity)
+            if result:
+                print(f"✓ {employee.name} продал(а) {customer.name} книгу '{book.title}'")
+        else:
+            missing = []
+            if not employee:
+                missing.append(f"сотрудник {emp_id}")
+            if not customer:
+                missing.append(f"клиент {cust_id}")
+            if not book:
+                missing.append(f"книга {book_id}")
+            print(f"✗ Не удалось выполнить продажу: {', '.join(missing)} не найден(ы)")
+
+    # Демонстрация создания заказов
+    print("\n8. СОЗДАНИЕ ЗАКАЗОВ:")
+
+    # Создаем заказ для Ивана (клиент с ID 1)
+    customer1 = store.customers.get(1)  # Получаем клиента по ID
+    if customer1:
+        # Создаем пустой заказ и добавляем товары через метод add_item
+        order1 = store.create_order(customer1, [])
+        order1.add_item(store.books["B001"], 1)
+        order1.add_item(store.books["B004"], 1)
+
+        print("Создан заказ:")
+        print(order1.get_order_summary())
+
+        # Применяем скидку
+        discount_result = order1.apply_discount("WELCOME10")
+        print(f"\n{discount_result}")
+
+        # Обрабатываем оплату
+        payment_result = order1.process_payment(PaymentMethod.CARD)
+        print(payment_result)
+
+        # Завершаем заказ
+        order1.complete_order()
+        print(f"Статус заказа после завершения: {order1.status.value}")
+    else:
+        print("Ошибка: Клиент с ID 1 не найден")
+
+    # Поиск и фильтрация
+    print("\n9. ПОИСК И ФИЛЬТРАЦИЯ:")
+
+    # Поиск книг по автору
+    print("Книги Михаила Булгакова:")
+    bulgakov_books = store.find_books_by_author("Булгаков")
+    for book in bulgakov_books:
+        print(f"  - {book.get_info()}")
+
+    # Поиск книг по автору Оруэлла
+    print("\nКниги Джорджа Оруэлла:")
+    orwell_books = store.find_books_by_author("Оруэлл")
+    for book in orwell_books:
+        print(f"  - {book.get_info()}")
+
+    #  Информация о клиентах
+    print("\n10. ИНФОРМАЦИЯ О КЛИЕНТАХ:")
+    for customer in store.customers.values():
+        print(customer.get_info())
+
+    # Информация о сотрудниках
+    print("\n11. ПРОИЗВОДИТЕЛЬНОСТЬ СОТРУДНИКОВ:")
+    for employee in store.employees.values():
+        print(employee.get_info())
+
+    # Текущий инвентарь
+    print("\n12. ТЕКУЩИЙ ИНВЕНТАРЬ МАГАЗИНА:")
+    inventory = store.get_inventory()
+    for i, book_info in enumerate(inventory, 1):
+        print(f"{i}. {book_info}")
+
+    # Сохранение данных в JSON
+    print("\n13. СОХРАНЕНИЕ ДАННЫХ В JSON:")
+    try:
+        store.save_to_json("bookstore_data.json")
+    except Exception as e:
+        print(f"Ошибка при сохранении: {e}")
+
+    # Сохранение данных в XML
+    print("\n14. СОХРАНЕНИЕ ДАННЫХ В XML:")
+    store.save_to_xml("bookstore_data.xml")
+
+    # Демонстрация загрузки данных
+    print("\n15. ДЕМОНСТРАЦИЯ ЗАГРУЗКИ ДАННЫХ:")
+    import os
+
+    # Проверяем существование файла
+    if os.path.exists("bookstore_data.json"):
+        # Создаем новый магазин для демонстрации загрузки
+        new_store = BookStore("Новый книжный магазин")
+
+        # Загружаем данные из JSON
+        new_store.load_from_json("bookstore_data.json")
+
+        print(f"✓ Загружен магазин: {new_store.name}")
+        print(f"✓ Книг загружено: {len(new_store.books)}")
+        print(f"✓ Клиентов загружено: {len(new_store.customers)}")
+        print(f"✓ Авторов загружено: {len(new_store.authors)}")
+        print(f"✓ Издательств загружено: {len(new_store.publishers)}")
+        print(f"✓ Сотрудников загружено: {len(new_store.employees)}")
+        print(f"✓ Заказов загружено: {len(new_store.orders)}")
+    else:
+        print("Файл bookstore_data.json не найден. Используем текущий магазин для демонстрации.")
+        new_store = store
+
+    # Демонстрация работы с отзывами
+    print("\n16. СИСТЕМА ОТЗЫВОВ:")
+
+    if new_store.customers:
+        # Берем первых двух клиентов
+        customer_ids = list(new_store.customers.keys())
+        customer1 = new_store.customers[customer_ids[0]] if len(customer_ids) > 0 else None
+        customer2 = new_store.customers[customer_ids[1]] if len(customer_ids) > 1 else customer1
+
+        if new_store.books:
+            book_keys = list(new_store.books.keys())
+            book1 = new_store.books.get("B001") or (new_store.books[book_keys[0]] if book_keys else None)
+            book2 = new_store.books.get("B002") or (new_store.books[book_keys[1]] if len(book_keys) > 1 else book1)
+
+            if book1 and book2 and customer1:
+                # Добавляем отзывы
+                try:
+                    book1.add_review(customer1, 5, "Потрясающая книга! Читал на одном дыхании.")
+                    if customer2:
+                        book1.add_review(customer2, 4, "Очень интересно, но сложный сюжет.")
+                    book2.add_review(customer1, 5, "Актуально как никогда. Обязательно к прочтению!")
+
+                    print(f"Отзывы о книге '{book1.title}':")
+                    print(f"  Рейтинг: {book1.rating:.1f}/5")
+                    print(f"  Количество отзывов: {len(book1.reviews)}")
+
+                    print(f"\nОтзывы о книге '{book2.title}':")
+                    print(f"  Рейтинг: {book2.rating:.1f}/5")
+                    print(f"  Количество отзывов: {len(book2.reviews)}")
+                except Exception as e:
+                    print(f"Ошибка при добавлении отзывов: {e}")
+            else:
+                print("Недостаточно данных для демонстрации отзывов")
+        else:
+            print("Нет книг для добавления отзывов")
+    else:
+        print("Нет клиентов для добавления отзывов")
+
+    # Демонстрация списка желаний
+    print("\n17. СПИСКИ ЖЕЛАНИЙ КЛИЕНТОВ:")
+
+    if new_store.customers and new_store.books:
+        if customer1:
+            # Добавляем книги в список желаний
+            book_keys = list(new_store.books.keys())
+            if book_keys:
+                book1 = new_store.books[book_keys[0]]
+                customer1.add_to_wishlist(book1)
+
+                if len(book_keys) > 2:
+                    book3 = new_store.books[book_keys[2]]
+                    customer1.add_to_wishlist(book3)
+
+                print(f"Клиент {customer1.name} добавил в список желаний {len(customer1.wishlist)} книг")
+
+            if customer2 and customer2 != customer1 and len(book_keys) > 3:
+                book4 = new_store.books[book_keys[3]]
+                customer2.add_to_wishlist(book4)
+                print(f"Клиент {customer2.name} добавил в список желаний {len(customer2.wishlist)} книг")
+    else:
+        print("Невозможно продемонстрировать списки желаний: недостаточно данных")
+
+    # Статистика магазина
+    print("\n18. СТАТИСТИКА МАГАЗИНА:")
+    if new_store.customers:
+        total_books_sold = sum(len(customer.purchase_history) for customer in new_store.customers.values())
+        total_revenue = sum(customer.total_spent for customer in new_store.customers.values())
+
+        print(f"Всего продано книг: {total_books_sold}")
+        print(f"Общая выручка: ${total_revenue:.2f}")
+        print(f"Всего клиентов: {len(new_store.customers)}")
+        print(f"Всего книг в ассортименте: {len(new_store.books)}")
+    else:
+        print("Нет данных для статистики")
+
+    # Демонстрация обработки ошибок
+    print("\n19. ДЕМОНСТРАЦИЯ ОБРАБОТКИ ОШИБОК:")
+
+    # Попытка продажи несуществующей книги
+    print("Попытка продажи несуществующей книги:")
+    store.sell_book(1, "NON_EXISTENT", 1)
+
+    # Попытка продажи несуществующему клиенту
+    print("\nПопытка продажи несуществующему клиенту:")
+    store.sell_book(999, "B001", 1)
+
+    # Попытка продажи при недостаточном количестве
+    print("\nПопытка продажи при недостаточном количестве:")
+    store.sell_book(1, "B001", 100)
+
+    print("\n" + "=" * 60)
+    print("ДЕМОНСТРАЦИЯ ЗАВЕРШЕНА УСПЕШНО!")
+    print("=" * 60)
+    print("\nСозданные файлы:")
+    print("✓ bookstore_data.json - данные в формате JSON")
+    print("✓ bookstore_data.xml - данные в формате XML")
+    print("\nДля повторного запуска выполните: python main.py")
 
 if __name__ == "__main__":
     main()
